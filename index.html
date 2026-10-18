@@ -24,7 +24,7 @@
   een iPhone-foto (HEIC) op Android, heic2any 0.0.4 via jsDelivr.
   Data: alleen lokaal in de browser (localStorage). Maak regelmatig een back-up via Verslag > Back-up.
   Aanpassen: zie CONFIG bovenaan het script.
-  Zaterdag vanaf 12:30: matchquote + keuze voor zondag, zie ZATERDAG in het script (testen: ?test=zaterdag).
+  Vrijdag en zaterdag: matchquote + keuze voor zondag, zie VRIJDAG EN ZATERDAG in het script (testen: ?test=zaterdag).
   Naam: staat NIET in dit bestand. Die zit in de persoonlijke code (NAAM-XXXX-XXXX).
   Hier staan alleen onomkeerbare afdrukken van die codes (KNOWN_CODES_HASHED).
 -->
@@ -137,7 +137,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .spark.c{top:1px;left:-11px;width:9px;height:9px;animation-delay:1.3s}
 @keyframes twinkle{0%,100%{transform:scale(.35) rotate(0deg);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
 @media (prefers-reduced-motion: reduce){.spark{animation:none;opacity:1;transform:none}}
-#planOpts .span2{grid-column:1/-1}
+#planOpts .span2,.seg .span2{grid-column:1/-1}
 #planOpts button[data-v="geannuleerd"][aria-pressed="true"]{background:var(--cancel);border-color:var(--cancel);color:#fff}
 .chk input:disabled + span{color:var(--muted)}
 .day.done .dot{border:0;background:var(--blue);color:var(--on-blue)}
@@ -161,6 +161,16 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .detail b{display:block;font-size:13px;color:var(--muted);font-weight:600}
 .sharebtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--blue-soft);color:var(--blue-ink);border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer}
 .sharebtn svg{width:18px;height:18px}
+/* check-in of vraag achteraf aanpassen */
+.detbtns{display:flex;flex-wrap:wrap;gap:8px}
+.editbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;background:var(--blue-soft);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ink)}
+.editbar .linkbtn{padding:4px 0}
+.askedit{flex:1;min-width:0;display:block;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-radius:8px}
+.askedit .askt{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.pick li{display:flex;align-items:center}
+.pick li label{flex:1;min-width:0}
+.pickedit{flex:none;width:44px;height:44px;margin-right:10px;border:0;border-radius:10px;background:var(--blue-soft);color:var(--blue-ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.pickedit svg{width:20px;height:20px}
 #shareGo svg{width:20px;height:20px}
 .del{align-self:flex-start;border:1.5px solid var(--line);background:none;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--warn)}
 .tag{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--blue-soft);color:var(--blue-ink)}
@@ -416,7 +426,7 @@ body.incheck .tabbar{position:static;flex:none;margin-inline:-16px}
 .overlay{position:fixed;inset:0;z-index:30;background:rgba(6,18,42,.6);display:grid;place-items:center;padding:16px}
 .dialog{background:var(--surface);color:var(--ink);border-radius:20px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(6,18,42,.35)}
 .dialog h2{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.05}
-/* zaterdag vanaf 12:30: matchquote + keuze voor zondag */
+/* vrijdag en zaterdag: matchquote + keuze voor zondag */
 #satOv .dialog{padding:0;gap:0;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 32px)}
 .sat-hero{position:relative;isolation:isolate;overflow:hidden;flex:none;background:linear-gradient(160deg,var(--hero-2),var(--hero) 60%);color:#fff;padding:22px 22px 24px}
 .sat-hero::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:2px solid rgba(255,255,255,.14);right:-96px;top:50%;transform:translateY(-50%);z-index:-1}
@@ -426,9 +436,14 @@ body.incheck .tabbar{position:static;flex:none;margin-inline:-16px}
 .sat-stars{position:absolute;top:22px;right:52px;width:14px;height:14px}
 .sat-hero:not(.is-match) .sat-stars{display:none}
 .sat-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px}
-#satAsk{display:flex;flex-direction:column;gap:10px}
-#satAsk h2{font-size:26px}
+#satAsk,#satSelBox{display:flex;flex-direction:column;gap:10px}
+#satAsk h2,#satSelBox h2{font-size:23px}
 #satAsk .hint,#satTest{margin:0;font-size:14px}
+#satSelTip{margin:0;font-size:15px}
+#satSep{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+/* selectie: geselecteerd / niet geselecteerd / revalidatie */
+.selopts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;line-height:1.15;padding:8px 4px}
+.selopts .si{font-size:19px;line-height:1}
 #satShare{font-size:clamp(16px,4.4vw,18px);letter-spacing:.04em}
 #satShare svg{width:20px;height:20px}
 .satcard{background:var(--blue-soft);border-color:transparent}
@@ -483,7 +498,7 @@ body.locked #app,body.locked .tabbar{display:none}
       </div>
       <div class="card satcard" id="satCard" hidden>
         <div class="sec-h"><h3 data-i18n="sat.q">Wat doe je zondag?</h3><span class="muted" style="font-size:14px" data-i18n="sat.cardTag">vandaag kiezen</span></div>
-        <p data-i18n="sat.cardD">Kies vandaag nog: chillax, specifiek, fitness of lopen.</p>
+        <p data-i18n="sat.cardD">Kies vandaag nog: chillax, specifiek, fitness, lopen of revalidatie.</p>
         <button type="button" class="btn btn-primary" id="satCardGo" data-i18n="sat.cardBtn">Kies nu</button>
       </div>
       <div class="card warncard" id="painCard" hidden role="status"></div>
@@ -546,6 +561,7 @@ body.locked #app,body.locked .tabbar{display:none}
         <div class="progress" id="progress" aria-hidden="true"></div>
         <span class="stepnum" id="stepnum">1/5</span>
       </div>
+      <div class="editbar" id="editBar" hidden><span id="editTxt"></span><button type="button" class="linkbtn" id="editCancel" data-i18n="edit.cancel">Annuleer aanpassen</button></div>
       <div id="stepBody"></div>
       <button class="btn btn-primary" id="ckNext">Volgende</button>
     </div>
@@ -695,8 +711,18 @@ body.locked #app,body.locked .tabbar{display:none}
         <button type="button" data-v="specifiek">⚽ <span data-i18n="rest.specifiek">Specifiek</span></button>
         <button type="button" data-v="fitness">💪 <span data-i18n="rest.fitness">Fitness</span></button>
         <button type="button" data-v="lopen">🏃 <span data-i18n="rest.lopen">Lopen</span></button>
+        <button type="button" data-v="reva" class="span2">🩹 <span data-i18n="rest.reva">Revalidatie</span></button>
       </div>
       <button type="button" class="linkbtn" id="restClear" hidden><span aria-hidden="true">✕</span> <span data-i18n="rest.clear">Toch niets kiezen</span></button>
+    </div>
+    <div id="selBox" hidden>
+      <p class="field-l" style="margin:2px 0 8px"><span data-i18n="sel.label">Selectie voor deze match</span> <span class="opt" data-i18n="sel.opt">(mag, hoeft niet)</span></p>
+      <div class="seg c3 selopts" id="selOpts" role="group">
+        <button type="button" data-v="sel"><span class="si" aria-hidden="true">✅</span><span data-i18n="sel.sel">Geselecteerd</span></button>
+        <button type="button" data-v="niet"><span class="si" aria-hidden="true">⏸️</span><span data-i18n="sel.niet">Niet geselecteerd</span></button>
+        <button type="button" data-v="reva"><span class="si" aria-hidden="true">🩹</span><span data-i18n="sel.reva">Revalidatie</span></button>
+      </div>
+      <button type="button" class="linkbtn" id="selClear" hidden><span aria-hidden="true">✕</span> <span data-i18n="rest.clear">Toch niets kiezen</span></button>
     </div>
     <label class="chk"><input type="checkbox" id="planRepeat"> <span id="planRepeatLbl">Elke week zo</span></label>
     <button class="btn btn-primary" id="planOk" data-i18n="common.save">Bewaar</button>
@@ -784,6 +810,16 @@ body.locked #app,body.locked .tabbar{display:none}
       <blockquote id="satQuote"></blockquote>
     </div>
     <div class="sat-body">
+      <div id="satSelBox" hidden>
+        <h2 id="satSelQ">Selectie voor de match</h2>
+        <div class="seg c3 selopts" id="satSelOpts" role="group" aria-labelledby="satSelQ">
+          <button type="button" data-v="sel"><span class="si" aria-hidden="true">✅</span><span data-i18n="sel.sel">Geselecteerd</span></button>
+          <button type="button" data-v="niet"><span class="si" aria-hidden="true">⏸️</span><span data-i18n="sel.niet">Niet geselecteerd</span></button>
+          <button type="button" data-v="reva"><span class="si" aria-hidden="true">🩹</span><span data-i18n="sel.reva">Revalidatie</span></button>
+        </div>
+        <p class="note" id="satSelTip" hidden role="status"></p>
+      </div>
+      <hr id="satSep" hidden>
       <div id="satAsk">
         <h2 id="satQ" data-i18n="sat.q">Wat doe je zondag?</h2>
         <div class="seg c2" id="satOpts" role="group" aria-labelledby="satQ">
@@ -791,6 +827,7 @@ body.locked #app,body.locked .tabbar{display:none}
           <button type="button" data-v="specifiek">⚽ <span data-i18n="rest.specifiek">Specifiek</span></button>
           <button type="button" data-v="fitness">💪 <span data-i18n="rest.fitness">Fitness</span></button>
           <button type="button" data-v="lopen">🏃 <span data-i18n="rest.lopen">Lopen</span></button>
+          <button type="button" data-v="reva" class="span2">🩹 <span data-i18n="rest.reva">Revalidatie</span></button>
         </div>
         <p class="hint" data-i18n="sat.hint"></p>
       </div>
@@ -1050,16 +1087,26 @@ if (typeof module !== "undefined") module.exports = A4;
       "today.rest": "Vandaag rust. Herstel hoort bij de training. Een check-in mag, maar hoeft niet.",
       "today.default": "Vier vragen, twee minuten.",
       "day.planned": "{w} gepland", "day.nothing": "niets gepland", "day.done": ", check-in gedaan", "day.tap": ". Tik om te plannen.",
-      "rest.q": "Wat doe je op je rustdag?", "rest.chillax": "Chillax", "rest.specifiek": "Specifiek", "rest.fitness": "Fitness", "rest.lopen": "Lopen", "rest.opt": "(mag, hoeft niet)", "rest.clear": "Toch niets kiezen",
+      "rest.q": "Wat doe je op je rustdag?", "rest.chillax": "Chillax", "rest.specifiek": "Specifiek", "rest.fitness": "Fitness", "rest.lopen": "Lopen", "rest.reva": "Revalidatie", "rest.opt": "(mag, hoeft niet)", "rest.clear": "Toch niets kiezen",
       "rest.day": "Rustdag", "rest.share": "Deel", "rest.shareAria": "Deel je rustdag van {d} met je ouders", "rest.saveShare": "Bewaar en deel met mijn ouders",
       "rest.shareDay": "Rustdag · {d}", "rest.book": "Kunnen jullie een sessie boeken?",
-      "sat.eyebrow": "Zaterdag", "sat.eyebrowMatch": "Matchdag", "sat.eyebrowSunMatch": "Morgen match",
+      "sat.eyebrowMatch": "Matchdag", "sat.eyebrowTomorrow": "Morgen match", "sat.eyebrowOn": "Match op {d}",
       "sat.q": "Wat doe je zondag?",
       "sat.hint": "Kies je specifiek? Deel het vandaag nog met je ouders, dan kan er op tijd een sessie geboekt worden.",
       "sat.save": "Alleen bewaren", "sat.later": "Later", "sat.go": "Let's go",
-      "sat.sunPlanned": "Zondag staat al gepland: {w}.", "sat.saved": "Zondag: {k}. Bewaard.",
-      "sat.cardTag": "vandaag kiezen", "sat.cardD": "Kies vandaag nog: chillax, specifiek, fitness of lopen. Dan kunnen je ouders op tijd plannen.", "sat.cardBtn": "Kies nu",
+      "sat.sunPlanned": "Zondag staat al gepland: {w}.",
+      "sat.cardTag": "vandaag kiezen", "sat.cardD": "Kies vandaag nog: chillax, specifiek, fitness, lopen of revalidatie. Dan kunnen je ouders op tijd plannen.", "sat.cardBtn": "Kies nu",
       "sat.test": "Test: je keuze geldt voor zondag {d}.",
+      "sel.q": "Selectie voor de match van {d}", "sel.label": "Selectie voor deze match", "sel.opt": "(mag, hoeft niet)",
+      "sel.sel": "Geselecteerd", "sel.niet": "Niet geselecteerd", "sel.reva": "Revalidatie", "sel.revaLong": "Revalidatie (blessure)",
+      "sel.tip.sel": "Top. Geniet ervan en speel je eigen spel.",
+      "sel.tip.niet": "Balen mag, even. Daarna telt wat je deze week op training laat zien. Vraag je trainer gerust waar je aan kan werken.",
+      "sel.tip.reva": "Herstel is ook training. Volg het schema van je kiné of dokter, en zeg het meteen als iets pijn doet.",
+      "sel.shareLine": "Match {d}: {k}", "rest.shareLine": "Rustdag {d}: {k}",
+      "sel.subject": "Debrief FC · match {d}", "sel.shareAria": "Deel je selectie voor {d} met je ouders", "wk.subject": "Debrief FC · weekend {d}",
+      "sat.saved2": "Bewaard: {k}.",
+      "today.matchNot": "Vandaag match, deze keer zonder jou. Balen mag even. Een check-in hoeft niet.",
+      "today.matchReva": "Vandaag match, jij revalideert. Herstel is ook training. Een check-in hoeft niet.",
       "wa.score": "Cijfer", "wa.energy": "Energie", "wa.sleep": "Slaap", "wa.pain": "Pijn", "wa.noPain": "Geen pijn", "wa.stats": "Matchcijfers", "rest.shareMine": "Mijn keuze: {k}", "rest.subject": "Debrief FC · rustdag {d}",
       "today.restKind": "Vandaag rustdag: {k}. Herstel hoort bij de training. Een check-in mag, maar hoeft niet.",
       "plan.eyebrow": "Planning", "plan.group": "Wat staat er op deze dag?", "plan.none": "Niets",
@@ -1123,6 +1170,10 @@ if (typeof module !== "undefined") module.exports = A4;
       "ck.backStart": "Terug naar start", "ck.backStep": "Vorige stap", "ck.save": "Opslaan",
       "ck.needQuick": "Kies je energie en of je ergens pijn hebt.", "ck.needScore": "Kies eerst een cijfer van 1 tot 10.",
       "ck.saved": "Check-in opgeslagen. Sterk gedaan.",
+      "edit.btn": "Aanpassen", "edit.aria": "Pas de check-in van {d} aan", "edit.bar": "Je past je check-in van {d} aan.",
+      "edit.cancel": "Annuleer aanpassen", "edit.save": "Bewaar wijzigingen", "edit.saved": "Aangepast. Je check-in is bijgewerkt.",
+      "edit.cancelled": "Niets aangepast.", "edit.resume": "Aanpassing verderzetten", "edit.busy": "Werk eerst je andere aanpassing af.",
+      "ask.editTitle": "Vraag aanpassen", "ask.tapEdit": "tik om aan te passen", "ask.edited": "Vraag aangepast.", "ask.editAria": "Pas je vraag aan: {q}",
       "q.eyebrow": "Snelle check", "q.title": "Eerst even scannen: hoe sta je erbij?", "q.what": "Wat was het?", "q.date": "Datum",
       "q.energy": "Energie", "q.energyScale": "1 = leeg · 5 = vol", "q.sleep": "Slaap afgelopen nacht", "q.hours": "aantal uur",
       "q.h6": "6 uur of minder", "q.h10": "10 uur of meer",
@@ -1227,16 +1278,26 @@ if (typeof module !== "undefined") module.exports = A4;
       "today.rest": "Repos aujourd'hui. La récupération fait partie de l'entraînement. Un check-in est possible, mais pas obligatoire.",
       "today.default": "Quatre questions, deux minutes.",
       "day.planned": "{w} prévu", "day.nothing": "rien de prévu", "day.done": ", check-in fait", "day.tap": ". Touche pour planifier.",
-      "rest.q": "Que fais-tu pendant ton jour de repos" + NB + "?", "rest.chillax": "Chillax", "rest.specifiek": "Spécifique", "rest.fitness": "Fitness", "rest.lopen": "Course", "rest.opt": "(si tu veux)", "rest.clear": "Finalement, rien de prévu",
+      "rest.q": "Que fais-tu pendant ton jour de repos" + NB + "?", "rest.chillax": "Chillax", "rest.specifiek": "Spécifique", "rest.fitness": "Fitness", "rest.lopen": "Course", "rest.reva": "Revalidation", "rest.opt": "(si tu veux)", "rest.clear": "Finalement, rien de prévu",
       "rest.day": "Jour de repos", "rest.share": "Partager", "rest.shareAria": "Partage ton jour de repos du {d} avec tes parents", "rest.saveShare": "Enregistrer et partager avec mes parents",
       "rest.shareDay": "Jour de repos · {d}", "rest.book": "Vous pouvez réserver une séance" + NB + "?",
-      "sat.eyebrow": "Samedi", "sat.eyebrowMatch": "Jour de match", "sat.eyebrowSunMatch": "Match demain",
+      "sat.eyebrowMatch": "Jour de match", "sat.eyebrowTomorrow": "Match demain", "sat.eyebrowOn": "Match {d}",
       "sat.q": "Que fais-tu dimanche" + NB + "?",
       "sat.hint": "Tu choisis spécifique" + NB + "? Partage-le aujourd'hui avec tes parents, comme ça une séance peut être réservée à temps.",
       "sat.save": "Juste enregistrer", "sat.later": "Plus tard", "sat.go": "Let's go",
-      "sat.sunPlanned": "Dimanche est déjà planifié" + NB + ": {w}.", "sat.saved": "Dimanche" + NB + ": {k}. Enregistré.",
-      "sat.cardTag": "à choisir aujourd'hui", "sat.cardD": "Choisis aujourd'hui" + NB + ": chillax, spécifique, fitness ou course. Comme ça, tes parents peuvent s'organiser à temps.", "sat.cardBtn": "Choisir maintenant",
+      "sat.sunPlanned": "Dimanche est déjà planifié" + NB + ": {w}.",
+      "sat.cardTag": "à choisir aujourd'hui", "sat.cardD": "Choisis aujourd'hui" + NB + ": chillax, spécifique, fitness, course ou revalidation. Comme ça, tes parents peuvent s'organiser à temps.", "sat.cardBtn": "Choisir maintenant",
       "sat.test": "Test" + NB + ": ton choix vaut pour le dimanche {d}.",
+      "sel.q": "Sélection pour le match de {d}", "sel.label": "Sélection pour ce match", "sel.opt": "(si tu veux)",
+      "sel.sel": "Sélectionné", "sel.niet": "Pas sélectionné", "sel.reva": "Revalidation", "sel.revaLong": "Revalidation (blessure)",
+      "sel.tip.sel": "Top. Profite et joue ton propre jeu.",
+      "sel.tip.niet": "Être déçu, c'est permis, un moment. Ensuite, ce qui compte, c'est ce que tu montres à l'entraînement cette semaine. N'hésite pas à demander à ton entraîneur sur quoi travailler.",
+      "sel.tip.reva": "La récupération, c'est aussi de l'entraînement. Suis le programme de ton kiné ou de ton médecin, et dis-le tout de suite si quelque chose fait mal.",
+      "sel.shareLine": "Match {d}" + NB + ": {k}", "rest.shareLine": "Jour de repos {d}" + NB + ": {k}",
+      "sel.subject": "Debrief FC · match du {d}", "sel.shareAria": "Partage ta sélection du {d} avec tes parents", "wk.subject": "Debrief FC · week-end du {d}",
+      "sat.saved2": "Enregistré" + NB + ": {k}.",
+      "today.matchNot": "Match aujourd'hui, cette fois sans toi. Être déçu, c'est normal. Pas besoin de check-in.",
+      "today.matchReva": "Match aujourd'hui, toi tu es en revalidation. La récupération, c'est aussi de l'entraînement. Pas besoin de check-in.",
       "wa.score": "Note", "wa.energy": "Énergie", "wa.sleep": "Sommeil", "wa.pain": "Douleur", "wa.noPain": "Pas de douleur", "wa.stats": "Stats du match", "rest.shareMine": "Mon choix" + NB + ": {k}", "rest.subject": "Debrief FC · jour de repos {d}",
       "today.restKind": "Jour de repos aujourd'hui" + NB + ": {k}. La récupération fait partie de l'entraînement. Un check-in est possible, mais pas obligatoire.",
       "plan.eyebrow": "Planning", "plan.group": "Qu'est-ce qui est prévu ce jour-là" + NB + "?", "plan.none": "Rien",
@@ -1300,6 +1361,10 @@ if (typeof module !== "undefined") module.exports = A4;
       "ck.backStart": "Retour à l'accueil", "ck.backStep": "Étape précédente", "ck.save": "Enregistrer",
       "ck.needQuick": "Choisis ton énergie et indique si tu as mal quelque part.", "ck.needScore": "Choisis d'abord une note de 1 à 10.",
       "ck.saved": "Check-in enregistré. Bien joué.",
+      "edit.btn": "Modifier", "edit.aria": "Modifier le check-in du {d}", "edit.bar": "Tu modifies ton check-in du {d}.",
+      "edit.cancel": "Annuler la modification", "edit.save": "Enregistrer les modifications", "edit.saved": "Modifié. Ton check-in est à jour.",
+      "edit.cancelled": "Rien n'a été modifié.", "edit.resume": "Reprendre la modification", "edit.busy": "Termine d'abord ton autre modification.",
+      "ask.editTitle": "Modifier la question", "ask.tapEdit": "touche pour modifier", "ask.edited": "Question modifiée.", "ask.editAria": "Modifie ta question" + NB + ": {q}",
       "q.eyebrow": "Check rapide", "q.title": "D'abord un petit scan" + NB + ": comment te sens-tu" + NB + "?", "q.what": "C'était quoi" + NB + "?", "q.date": "Date",
       "q.energy": "Énergie", "q.energyScale": "1 = vide · 5 = plein", "q.sleep": "Sommeil la nuit dernière", "q.hours": "nombre d'heures",
       "q.h6": "6 heures ou moins", "q.h10": "10 heures ou plus",
@@ -1443,15 +1508,15 @@ if (typeof module !== "undefined") module.exports = A4;
       { e: "Bienvenue", t: "Deux minutes après chaque séance",
         h: "<p>Après chaque entraînement ou match, tu réponds à quatre petites questions. Tu vois ainsi toi-même où tu progresses, semaine après semaine.</p><p>Il n'y a pas de mauvaise réponse. Être honnête suffit.</p><p>Sur l'écran d'accueil, fixe aussi <b>ton propre objectif</b>" + NB + ": que veux-tu atteindre, et que fais-tu toi-même chaque semaine pour y arriver" + NB + "?</p>" },
       { e: "Étape 1", t: "Planifie ta semaine",
-        h: "<p>Touche un jour dans <b>Cette semaine</b> et choisis <b>entraînement</b>, <b>match</b>, <b>repos</b> ou <b>annulé</b>.</p><p>Si tu choisis <b>repos</b>, tu peux aussi choisir ce que tu fais" + NB + ": chillax, spécifique, fitness ou course. Ce n'est pas obligatoire. Avec <b>Partager</b>, tu envoies ton choix à tes parents.</p><p>Coche <b>Chaque …</b> pour tes jours d'entraînement fixes. Tu ne dois les régler qu'une fois. Les jours de match reçoivent des étoiles.</p><p><b>Le samedi à partir de 12h30</b>, en ouvrant l'app, tu reçois une citation pour le match et tu choisis ce que tu fais dimanche. Tu choisis <b>spécifique</b>" + NB + "? Partage-le tout de suite" + NB + ": comme ça, une séance peut être réservée à temps. Astuce" + NB + ": mets un rappel qui se répète sur ton téléphone, car l'app ne peut pas envoyer de notification elle-même.</p>" },
+        h: "<p>Touche un jour dans <b>Cette semaine</b> et choisis <b>entraînement</b>, <b>match</b>, <b>repos</b> ou <b>annulé</b>.</p><p>Si tu choisis <b>repos</b>, tu peux aussi choisir ce que tu fais" + NB + ": chillax, spécifique, fitness, course ou revalidation. Ce n'est pas obligatoire. Avec <b>Partager</b>, tu envoies ton choix à tes parents.</p><p>Coche <b>Chaque …</b> pour tes jours d'entraînement fixes. Tu ne dois les régler qu'une fois. Les jours de match reçoivent des étoiles. Touche un jour de match pour noter ta <b>sélection</b>" + NB + ": sélectionné, pas sélectionné ou revalidation.</p><p><b>Dès le vendredi à 12h</b>, en ouvrant l'app, tu reçois une citation pour le match, tu notes ta sélection et tu choisis ce que tu fais dimanche. Si tu n'as encore rien choisi, la question revient le samedi. Tu choisis <b>spécifique</b>" + NB + "? Partage-le tout de suite" + NB + ": comme ça, une séance peut être réservée à temps. Astuce" + NB + ": mets un rappel qui se répète sur ton téléphone, car l'app ne peut pas envoyer de notification elle-même.</p>" },
       { e: "Étape 2", t: "Fais ton check-in",
-        h: "<ul><li><b>Check rapide" + NB + ":</b> énergie, sommeil et douleur.</li><li><b>Après un match" + NB + ":</b> ton poste et tes stats, comme les buts, les duels et les récupérations.</li><li><b>Quatre questions" + NB + ":</b> ta note, ton highlight, ton moment reset et ton point d'attention.</li><li><b>Pour finir" + NB + ":</b> une question pour ton entraîneur et, si tu veux, une photo du jour. Ta question reste sur ton écran d'accueil jusqu'à ce que tu l'aies posée.</li></ul><p>Un check-in commencé reste enregistré. Tu peux le terminer plus tard.</p>" },
+        h: "<ul><li><b>Check rapide" + NB + ":</b> énergie, sommeil et douleur.</li><li><b>Après un match" + NB + ":</b> ton poste et tes stats, comme les buts, les duels et les récupérations.</li><li><b>Quatre questions" + NB + ":</b> ta note, ton highlight, ton moment reset et ton point d'attention.</li><li><b>Pour finir" + NB + ":</b> une question pour ton entraîneur et, si tu veux, une photo du jour. Ta question reste sur ton écran d'accueil jusqu'à ce que tu l'aies posée.</li></ul><p>Un check-in commencé reste enregistré. Tu peux le terminer plus tard.</p><p><b>Une faute de frappe ou un oubli" + NB + "?</b> Ouvre ton check-in sous <b>Cette semaine</b> ou dans <b>Rapport</b> et touche <b>Modifier</b>. Pour modifier une question pour ton entraîneur, touche-la.</p>" },
       { e: "Étape 3", t: "Écrire ou dicter",
         h: "<p>Écris simplement ta réponse dans la zone de texte.</p><p><b>Tu préfères dicter" + NB + "?</b> Touche la zone de texte et appuie sur le <b>micro de ton clavier</b>. Ton téléphone transforme ta voix en texte. Ça marche sur iPhone et Android.</p><p>Tu peux ensuite encore modifier le texte.</p>" },
       { e: "Étape 4", t: "Ton rapport hebdomadaire",
         h: "<p>Dans <b>Rapport</b>, choisis la semaine et coche les check-ins à inclure. Ton <b>équipe</b> (catégorie U) se choisit sur l'écran d'accueil, sous ton nom. Elle apparaît en haut de ton rapport.</p><p>Ensuite <b>Télécharger le PDF</b> ou <b>Imprimer</b>" + NB + ": une page A4 soignée pour toi et ton entraîneur. En bas, un cadre est prévu pour écrire <b>à la main</b>" + NB + ": emporte la feuille et note le retour de ton entraîneur pour ton prochain entraînement ou match. Les photos ne sont pas imprimées.</p><p>Sur ton écran d'accueil, <b>Mon évolution</b> montre comment tes stats de match évoluent par rapport à ta propre moyenne. Sous <b>Entraînements</b>, tu vois ta note et ton énergie, et si le sommeil joue un rôle.</p>" },
       { e: "Pour les parents", t: "Comment suivre",
-        h: "<p>L'app n'a <b>ni serveur ni compte</b>. Tout ce que votre enfant encode reste uniquement sur son propre téléphone.</p><p>Si vous ouvrez l'app sur votre propre téléphone, elle est vide, même avec le code de votre enfant. Ce n'est pas une erreur" + NB + ": les réponses restent ainsi privées.</p><p><b>Pour suivre" + NB + ":</b></p><ul><li><b>Le rapport hebdomadaire" + NB + ":</b> votre enfant télécharge le PDF dans Rapport et vous l'envoie.</li><li><b>Après chaque check-in" + NB + ":</b> votre enfant peut vous envoyer ses réponses en un clic via WhatsApp ou mail. C'est lui qui choisit.</li><li><b>Un jour de repos" + NB + ":</b> votre enfant peut vous dire en un clic ce qu'il fait" + NB + ": chillax, spécifique, fitness ou course.</li><li><b>Le samedi" + NB + ":</b> à partir de 12h30, l'app demande à votre enfant ce qu'il fait dimanche. S'il partage son choix, vous savez dès le samedi s'il faut réserver une séance.</li><li><b>Regarder ensemble</b> sur le téléphone de votre enfant.</li></ul><p><b>Accord" + NB + ":</b> votre enfant reçoit son code via vous. En donnant le code ou en le saisissant vous-même, vous acceptez l'app et le texte sur la vie privée.</p>" },
+        h: "<p>L'app n'a <b>ni serveur ni compte</b>. Tout ce que votre enfant encode reste uniquement sur son propre téléphone.</p><p>Si vous ouvrez l'app sur votre propre téléphone, elle est vide, même avec le code de votre enfant. Ce n'est pas une erreur" + NB + ": les réponses restent ainsi privées.</p><p><b>Pour suivre" + NB + ":</b></p><ul><li><b>Le rapport hebdomadaire" + NB + ":</b> votre enfant télécharge le PDF dans Rapport et vous l'envoie.</li><li><b>Après chaque check-in" + NB + ":</b> votre enfant peut vous envoyer ses réponses en un clic via WhatsApp ou mail. C'est lui qui choisit.</li><li><b>Un jour de repos" + NB + ":</b> votre enfant peut vous dire en un clic ce qu'il fait" + NB + ": chillax, spécifique, fitness, course ou revalidation.</li><li><b>Vendredi et samedi" + NB + ":</b> l'app demande à votre enfant s'il est sélectionné et ce qu'il fait dimanche. S'il le partage, vous savez dès le vendredi s'il faut réserver une séance.</li><li><b>Regarder ensemble</b> sur le téléphone de votre enfant.</li></ul><p><b>Accord" + NB + ":</b> votre enfant reçoit son code via vous. En donnant le code ou en le saisissant vous-même, vous acceptez l'app et le texte sur la vie privée.</p>" },
       { e: "Étape 5", t: "Garder tes données en sécurité",
         h: "<p>Tout reste uniquement sur cet appareil. Personne d'autre ne peut le voir.</p><p>Fais de temps en temps une <b>sauvegarde</b> (Rapport, tout en bas), surtout sur iPhone. Tu changes de téléphone" + NB + "? Restaure ta sauvegarde et saisis à nouveau ton <b>code personnel</b>.</p>" }
     ],
@@ -1470,8 +1535,8 @@ if (typeof module !== "undefined") module.exports = A4;
         '<h2>Ta vie privée</h2><p class="lsub">Debrief FC · RGPD</p>' +
         '<div class="lbox"><b>En bref' + NB + ':</b> tout ce que tu encodes reste sur ton appareil. Sofia ne peut pas voir tes données, et l\'app n\'envoie tes réponses nulle part.</div>' +
         '<h3>Qui est responsable' + NB + '?</h3><p>Sofia la Bianca.</p><div id="privMail"><button type="button" class="btn btn-ghost lmailbtn" id="privMailBtn">Afficher l\'adresse e-mail</button></div>' +
-        "<h3>Que conserve l'app" + NB + "?</h3><p>Tes check-ins (réponses, notes, énergie, sommeil et douleurs signalées), ton planning, tes stats de match, ton poste, ton équipe, ton objectif, tes questions pour l'entraîneur et tes photos. Tout cela reste uniquement sur cet appareil, dans la mémoire de ton navigateur. C'est nécessaire au fonctionnement de l'app. C'est pourquoi l'app ne demande pas de consentement aux cookies.</p><p><b>Combien de temps" + NB + "?</b> Tes données restent sur cet appareil jusqu'à ce que tu les effaces avec <b>Tout effacer</b>, ou que tu effaces les données de site de ton navigateur.</p>" +
-        "<p>Les réponses sur la douleur et le sommeil sont des données de santé. C'est justement pour cela qu'elles restent sur ton propre appareil.</p>" +
+        "<h3>Que conserve l'app" + NB + "?</h3><p>Tes check-ins (réponses, notes, énergie, sommeil et douleurs signalées), ton planning et ta sélection pour les matchs, tes stats de match, ton poste, ton équipe, ton objectif, tes questions pour l'entraîneur et tes photos. Tout cela reste uniquement sur cet appareil, dans la mémoire de ton navigateur. C'est nécessaire au fonctionnement de l'app. C'est pourquoi l'app ne demande pas de consentement aux cookies.</p><p><b>Combien de temps" + NB + "?</b> Tes données restent sur cet appareil jusqu'à ce que tu les effaces avec <b>Tout effacer</b>, ou que tu effaces les données de site de ton navigateur.</p>" +
+        "<p>Les réponses sur la douleur, le sommeil et la revalidation sont des données de santé. C'est justement pour cela qu'elles restent sur ton propre appareil.</p>" +
         "<h3>Ton code personnel</h3><p>Le code lui-même n'est pas conservé. L'app retient uniquement une empreinte illisible et le nom qui y correspond, sur ton appareil. L'app en ligne ne contient aucun nom.</p><p>Sofia conserve uniquement, en privé, quel code correspond à quel prénom et à quelle équipe, et efface ces données quand le code n'est plus utilisé.</p><h3>Pour les parents</h3><p>Tu reçois ton code via tes parents (ou ton tuteur). S'ils te donnent le code ou le saisissent eux-mêmes, cela veut dire qu'ils savent ce que fait cette app et qu'ils acceptent ce texte sur la vie privée. Ils ne sont pas (ou plus) d'accord" + NB + "? Efface alors tout via <b>Rapport → Tout effacer</b> et préviens Sofia. Elle désactivera le code.</p>" +
         "<h3>Photos</h3><p>Les photos que tu ajoutes restent sur cet appareil et n'apparaissent pas dans le rapport A4. Des coéquipiers figurent sur la photo" + NB + "? Ne la partage pas sans l'accord de leurs parents.</p>" +
         "<h3>Ce que l'app ne fait pas</h3><p>Pas de compte, pas de suivi, pas de publicité. Tes réponses ne sont envoyées ni à Sofia ni à un serveur.</p>" +
@@ -1604,7 +1669,7 @@ if (typeof module !== "undefined") module.exports = A4;
     { t: "Twijfel is normaal. Blijf toch de bal vragen.", s: "" },
     { t: "Scan. Beslis. Durf.", s: "" }
   ];
-  /* Matchquotes voor het zaterdag-venster (vanaf 12:30). Elke week een andere, in eigen woorden. */
+  /* Matchquotes voor het weekendvenster (vrijdag en zaterdag). Elke week een andere, in eigen woorden. */
   var SAT_QUOTES = [
     "Trust your game. Je hebt dit al honderd keer getraind.",
     "Eerste bal, eerste duel: zet meteen de toon.",
@@ -1883,9 +1948,9 @@ if (typeof module !== "undefined") module.exports = A4;
   }
   // Wat er normaal op die dag staat (vaste week), om "training geannuleerd" te kunnen zeggen.
   function baseOf(k) { planStore(); var t = store.template[wdOf(k)]; return (t === "training" || t === "match") ? t : ""; }
-  /* Rustdag-invulling: chillax, specifiek, fitness of lopen (optioneel).
+  /* Rustdag-invulling: chillax, specifiek, fitness, lopen of revalidatie (optioneel).
      store.restKind = per datum, store.restKindT = vaste week (zelfde idee als plan/template). */
-  var REST_ICON = { chillax: "😎", specifiek: "⚽", fitness: "💪", lopen: "🏃" };
+  var REST_ICON = { chillax: "😎", specifiek: "⚽", fitness: "💪", lopen: "🏃", reva: "🩹" };
   function restKindOf(k) {
     if (planOf(k) !== "rust") return "";
     var rk = store.restKind || {}, rt = store.restKindT || {};
@@ -1893,21 +1958,28 @@ if (typeof module !== "undefined") module.exports = A4;
     return (!hasOwn(store.plan || {}, k) && REST_ICON[rt[wdOf(k)]]) ? rt[wdOf(k)] : "";
   }
   function restLabel(k) { var r = restKindOf(k); return r ? T("rest." + r) : ""; }
-  // Onder de weekstrook: icoon + naam van de keuze, met een deelknop. In de strook zelf past enkel het icoon.
+  /* Selectie voor een match: geselecteerd, niet geselecteerd of revalidatie (blessure).
+     store.sel = per datum van de match. Telt alleen zolang die dag als match gepland staat. */
+  var SEL_ICON = { sel: "✅", niet: "⏸️", reva: "🩹" };
+  function selOf(k) { var v = (store.sel || {})[k]; return planOf(k) === "match" && SEL_ICON[v] ? v : ""; }
+  function selLabel(v, long) { return v === "reva" && long ? T("sel.revaLong") : T("sel." + v); }
+  // Onder de weekstrook: icoon + naam van de keuze (rustdag of selectie), met een deelknop. In de strook zelf past enkel het icoon.
   function restRows(mon) {
     var h = "";
     for (var i = 0; i < 7; i++) {
-      var k = iso(addDays(mon, i)), r = restKindOf(k);
-      if (!r) continue;
-      var day = longDay(k).toLowerCase();
+      var k = iso(addDays(mon, i)), r = restKindOf(k), v = selOf(k);
+      if (!r && !v) continue;
+      var day = longDay(k).toLowerCase(), wkd = fmt(parse(k), { weekday: "long" });
+      var icon = r ? REST_ICON[r] : SEL_ICON[v], name = r ? T("rest." + r) : selLabel(v, true), sub = (r ? T("rest.day") : PLAN.match.l) + " · " + wkd;
       h += '<div class="restrow"><button type="button" class="rr-main" data-plan="' + k + '" aria-label="' + esc(longDay(k) + ": " + planWords(k) + T("day.tap")) + '">' +
-        '<span class="ri" aria-hidden="true">' + REST_ICON[r] + '</span><span class="rt" aria-hidden="true"><b>' + esc(T("rest." + r)) + "</b><small>" + esc(T("rest.day") + " · " + fmt(parse(k), { weekday: "long" })) + "</small></span></button>" +
-        '<button type="button" class="rshare" data-rshare="' + k + '" aria-label="' + esc(T("rest.shareAria", { d: day })) + '">' + SHARE_SVG + "<span>" + esc(T("rest.share")) + "</span></button></div>";
+        '<span class="ri" aria-hidden="true">' + icon + '</span><span class="rt" aria-hidden="true"><b>' + esc(name) + "</b><small>" + esc(sub) + "</small></span></button>" +
+        '<button type="button" class="rshare" data-rshare="' + k + '" aria-label="' + esc(T(r ? "rest.shareAria" : "sel.shareAria", { d: day })) + '">' + SHARE_SVG + "<span>" + esc(T("rest.share")) + "</span></button></div>";
     }
     return h;
   }
   function planWords(k) {
     var p = planOf(k);
+    if (p === "match" && selOf(k)) return PLAN.match.l.toLowerCase() + " (" + selLabel(selOf(k)).toLowerCase() + ")";
     if (p === "rust" && restKindOf(k)) return PLAN.rust.l.toLowerCase() + " (" + restLabel(k).toLowerCase() + ")";
     if (p === "geannuleerd") return (baseOf(k) ? PLAN[baseOf(k)].l.toLowerCase() + " " : "") + T("plan.cancelWord");
     return p ? PLAN[p].l.toLowerCase() : "";
@@ -1924,7 +1996,7 @@ if (typeof module !== "undefined") module.exports = A4;
       var isMatch = hit.length ? hit.some(function (s) { return s.type === "match"; }) : p === "match";
       var cls = "day" + (hit.length ? " done" : (p ? " plan-" + p : "")) + (isMatch ? " is-match" : "") + (k === todayKey ? " today" : "");
       var sparks = isMatch ? '<i class="spark a"></i><i class="spark b"></i><i class="spark c"></i>' : "";
-      var label = longDay(k) + ": " + (p === "geannuleerd" || rk ? planWords(k) : p ? T("day.planned", { w: PLAN[p].l.toLowerCase() }) : T("day.nothing")) +
+      var label = longDay(k) + ": " + (p === "geannuleerd" || rk || selOf(k) ? planWords(k) : p ? T("day.planned", { w: PLAN[p].l.toLowerCase() }) : T("day.nothing")) +
         (hit.length ? T("day.done") : "") + T("day.tap");
       h += '<button type="button" class="' + cls + '" data-plan="' + k + '" aria-label="' + esc(label) + '"><span class="dot' + (rk ? " restk" : "") + '" aria-hidden="true">' +
         letter + sparks + '</span><span aria-hidden="true">' + DN[i] + "</span></button>";
@@ -1934,7 +2006,7 @@ if (typeof module !== "undefined") module.exports = A4;
   function todayLine(k) {
     var p = planOf(k);
     if (p === "training") return T("today.training");
-    if (p === "match") return T("today.match");
+    if (p === "match") { var sv = selOf(k); return T(sv === "niet" ? "today.matchNot" : sv === "reva" ? "today.matchReva" : "today.match"); }
     if (p === "geannuleerd") return baseOf(k) ? T("today.cancel", { w: PLAN[baseOf(k)].l.toLowerCase() }) : T("today.cancelAny");
     if (p === "rust") return restKindOf(k) ? T("today.restKind", { k: restLabel(k).toLowerCase() }) : T("today.rest");
     return T("today.default");
@@ -1946,11 +2018,14 @@ if (typeof module !== "undefined") module.exports = A4;
   }
   function typeFor(k, fallback) { var p = planOf(k); return (p === "training" || p === "match") ? p : fallback; }
 
-  var planKey = null, planSel = "", planWasRepeat = false, restSel = "";
+  var planKey = null, planSel = "", planWasRepeat = false, restSel = "", selSelP = "";
   function markPlan() {
     $("restBox").hidden = planSel !== "rust";
-    $("planShare").hidden = !(planSel === "rust" && restSel);
+    $("selBox").hidden = planSel !== "match";
+    $("planShare").hidden = !((planSel === "rust" && restSel) || (planSel === "match" && selSelP));
     $("restClear").hidden = !restSel;
+    $("selClear").hidden = !selSelP;
+    document.querySelectorAll("#selOpts button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === selSelP)); });
     document.querySelectorAll("#restOpts button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === restSel)); });
     document.querySelectorAll("#planOpts button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === planSel)); });
     // Geannuleerd geldt altijd voor één dag: dan kan "elke week" niet.
@@ -1963,6 +2038,7 @@ if (typeof module !== "undefined") module.exports = A4;
   }
   function openPlan(k) {
     planStore(); planKey = k; planSel = planOf(k); restSel = restKindOf(k);
+    selSelP = SEL_ICON[(store.sel || {})[k]] ? store.sel[k] : "";
     var wd = wdOf(k);
     planWasRepeat = !hasOwn(store.plan, k) && !!store.template[wd];
     $("planTitle").textContent = longDay(k);
@@ -1998,6 +2074,8 @@ if (typeof module !== "undefined") module.exports = A4;
       delete store.restKind[planKey];
       if ($("planRepeat").checked || planWasRepeat) delete store.restKindT[wd];
     }
+    if (!store.sel) store.sel = {};
+    if (planSel === "match" && selSelP) store.sel[planKey] = selSelP; else delete store.sel[planKey];   // selectie geldt voor deze ene datum
     save(); closePlan(); renderStart();
     toast(planSel === "geannuleerd" ? T("plan.toastCancel") : planSel ? T("plan.toastSet", { w: PLAN[planSel].l }) : T("plan.toastClear"));
   }
@@ -2008,9 +2086,11 @@ if (typeof module !== "undefined") module.exports = A4;
   $("restOpts").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { restSel = restSel === b.dataset.v ? "" : b.dataset.v; markPlan(); } });
   $("planOk").addEventListener("click", savePlan);
   // Bewaren en meteen delen: share() moet in dezelfde tik gebeuren, dus synchroon na savePlan.
-  $("planShare").addEventListener("click", function () { var k = planKey; savePlan(); shareRest(k); });
+  $("planShare").addEventListener("click", function () { var k = planKey; savePlan(); shareDay(k); });
+  $("selOpts").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { selSelP = selSelP === b.dataset.v ? "" : b.dataset.v; markPlan(); } });
+  $("selClear").addEventListener("click", function () { selSelP = ""; markPlan(); var f = document.querySelector("#selOpts button"); if (f) f.focus(); });
   $("restRows").addEventListener("click", function (e) {
-    var sh = e.target.closest("[data-rshare]"); if (sh) { shareRest(sh.dataset.rshare); return; }
+    var sh = e.target.closest("[data-rshare]"); if (sh) { shareDay(sh.dataset.rshare); return; }
     var b = e.target.closest("[data-plan]"); if (b) openPlan(b.dataset.plan);
   });
   $("planCancel").addEventListener("click", closePlan);
@@ -2271,20 +2351,40 @@ if (typeof module !== "undefined") module.exports = A4;
     var card = $("nextCard"), anchor = train ? $("painCard") : $("startBtn");
     if (anchor.nextElementSibling !== card) anchor.parentNode.insertBefore(card, anchor.nextSibling);
     if (open.length) h += '<p class="eyebrow askq">' + plural(open.length, "ask.q1", "ask.qN") + "</p>" + '<ul class="asklist">' + open.map(function (q) {
-      return '<li><div><p>' + esc(q.text) + "</p><small>" + T("ask.from", { d: fmt(parse(q.date), { weekday: "short", day: "numeric", month: "short" }) }) +
-        '</small></div><button type="button" class="askdone" data-ask="' + q.id + '">' + T("ask.done") + "</button></li>";
+      return '<li><button type="button" class="askedit" data-askedit="' + q.id + '" aria-label="' + esc(T("ask.editAria", { q: q.text })) + '"><span class="askt">' + esc(q.text) + "</span><small>" +
+        T("ask.from", { d: fmt(parse(q.date), { weekday: "short", day: "numeric", month: "short" }) }) + " · " + T("ask.tapEdit") +
+        '</small></button><button type="button" class="askdone" data-ask="' + q.id + '">' + T("ask.done") + "</button></li>";
     }).join("") + "</ul>";
     $("askBody").innerHTML = h;
   }
+  /* Een vraag uit een check-in staat ook in die check-in (en in het verslag): daar mee aanpassen.
+     Nieuwe vragen onthouden hun check-in (sid). Oudere vinden we terug via datum + tekst. */
+  function sessOfAsk(q, oldText) {
+    return store.sessions.filter(function (s) { return q.sid ? s.id === q.sid : (s.date === q.date && s.ask === oldText); })[0];
+  }
+  var askEditId = null;
+  function openAsk(q) {
+    askEditId = q ? q.id : null;
+    $("askOvTitle").textContent = q ? T("ask.editTitle") : T("ask.q");
+    $("askIn").value = q ? q.text : ""; $("askOv").hidden = false; setTimeout(function () { $("askIn").focus(); }, 30);
+  }
   $("askBody").addEventListener("click", function (e) {
+    var ed = e.target.closest("[data-askedit]");
+    if (ed) { var eq = (store.asks || []).filter(function (q) { return q.id === ed.dataset.askedit; })[0]; if (eq) openAsk(eq); return; }
     var b = e.target.closest("[data-ask]"); if (!b) return;
     (store.asks || []).forEach(function (q) { if (q.id === b.dataset.ask) { q.done = true; q.doneOn = iso(today()); } });
     save(); renderStart(); toast(T("ask.asked"));
   });
-  $("askAdd").addEventListener("click", function () { $("askIn").value = ""; $("askOv").hidden = false; setTimeout(function () { $("askIn").focus(); }, 30); });
+  $("askAdd").addEventListener("click", function () { openAsk(null); });
   $("askOk").addEventListener("click", function () {
     var t = $("askIn").value.trim(); if (!t) { $("askIn").focus(); return; }
     if (!store.asks) store.asks = [];
+    var q = askEditId && store.asks.filter(function (x) { return x.id === askEditId; })[0];
+    if (q) {
+      var s = sessOfAsk(q, q.text); if (s) s.ask = t;
+      q.text = t; askEditId = null;
+      save(); $("askOv").hidden = true; renderStart(); toast(T("ask.edited")); return;
+    }
     store.asks.push({ id: "q" + Date.now(), text: t, date: iso(today()), done: false });
     save(); $("askOv").hidden = true; renderStart(); toast(T("ask.saved"));
   });
@@ -2589,8 +2689,9 @@ if (typeof module !== "undefined") module.exports = A4;
     }, Promise.resolve([]));
   }
 
-  /* Foto-blok: miniaturen met onderschrift, verwijderen en toevoegen. ids wordt in place aangepast. */
-  function photoEditor(box, ids, onChange) {
+  /* Foto-blok: miniaturen met onderschrift, verwijderen en toevoegen. ids wordt in place aangepast.
+     keep (bij aanpassen): foto's uit deze lijst worden pas echt gewist als de speler zijn wijzigingen bewaart. */
+  function photoEditor(box, ids, onChange, keep) {
     var capT = {};
     function draw() {
       box.innerHTML = '<div class="phgrid">' + ids.map(function (id) {
@@ -2615,7 +2716,7 @@ if (typeof module !== "undefined") module.exports = A4;
     });
     box.addEventListener("click", function (e) {
       var del = e.target.closest("[data-phdel]"), view = e.target.closest("[data-phview]");
-      if (del) { var id = del.dataset.phdel; ids.splice(ids.indexOf(id), 1); phDel([id]); onChange(ids); draw(); }
+      if (del) { var id = del.dataset.phdel; ids.splice(ids.indexOf(id), 1); if (!keep || keep.indexOf(id) === -1) phDel([id]); onChange(ids); draw(); }
       else if (view) openViewer(ids.map(function (x) { return { id: x }; }), ids.indexOf(view.dataset.phview));
     });
     box.addEventListener("input", function (e) {
@@ -2635,7 +2736,8 @@ if (typeof module !== "undefined") module.exports = A4;
       '<p class="hint">' + T("ph.hint") + '</p></div>' +
       '<div id="phStep"></div></div>';
     $("askTxt").addEventListener("input", function (e) { d.ask = e.target.value; save(); });
-    photoEditor($("phStep"), d.photos, function (ids) { d.photos = ids; save(); });
+    var orig = d.editId && sessById(d.editId);
+    photoEditor($("phStep"), d.photos, function (ids) { d.photos = ids; save(); }, d.editId ? ((orig && orig.photos) || []) : null);
   }
 
   /* Grote weergave */
@@ -2722,15 +2824,15 @@ if (typeof module !== "undefined") module.exports = A4;
     { e: "Welkom", t: "Twee minuten na elke sessie",
       h: "<p>Na elke training of match beantwoord je vier korte vragen. Zo zie je zelf waar je groeit, week na week.</p><p>Er is geen fout antwoord. Eerlijk is genoeg.</p><p>Stel op het startscherm ook <b>je eigen doel</b>: wat wil je bereiken, en wat doe je er elke week zelf voor?</p>" },
     { e: "Stap 1", t: "Plan je week",
-      h: "<p>Tik op een dag in <b>Deze week</b> en kies <b>training</b>, <b>match</b>, <b>rust</b> of <b>geannuleerd</b>.</p><p>Kies je <b>rust</b>, dan kan je ook kiezen wat je doet: chillax, specifiek, fitness of lopen. Dat hoeft niet. Met <b>Deel</b> stuur je je keuze naar je ouders.</p><p>Vink <b>Elke … zo</b> aan voor je vaste trainingsdagen. Dan hoef je ze maar één keer in te stellen. Matchdagen krijgen sterretjes.</p><p><b>Op zaterdag vanaf 12u30</b> krijg je bij het openen van de app een matchquote en kies je wat je zondag doet. Kies je <b>specifiek</b>, deel het dan meteen: zo kan er op tijd een sessie geboekt worden. Tip: zet een herhalende herinnering op je gsm, want de app kan zelf geen melding sturen.</p>" },
+      h: "<p>Tik op een dag in <b>Deze week</b> en kies <b>training</b>, <b>match</b>, <b>rust</b> of <b>geannuleerd</b>.</p><p>Kies je <b>rust</b>, dan kan je ook kiezen wat je doet: chillax, specifiek, fitness, lopen of revalidatie. Dat hoeft niet. Met <b>Deel</b> stuur je je keuze naar je ouders.</p><p>Vink <b>Elke … zo</b> aan voor je vaste trainingsdagen. Dan hoef je ze maar één keer in te stellen. Matchdagen krijgen sterretjes. Tik op een matchdag om je <b>selectie</b> te noteren: geselecteerd, niet geselecteerd of revalidatie.</p><p><b>Vanaf vrijdag 12u</b> krijg je bij het openen van de app een matchquote, noteer je je selectie en kies je wat je zondag doet. Koos je nog niets, dan komt de vraag zaterdag terug. Kies je <b>specifiek</b>, deel het dan meteen: zo kan er op tijd een sessie geboekt worden. Tip: zet een herhalende herinnering op je gsm, want de app kan zelf geen melding sturen.</p>" },
     { e: "Stap 2", t: "Doe je check-in",
-      h: "<ul><li><b>Snelle check:</b> energie, slaap en pijn.</li><li><b>Bij een match:</b> je positie en je cijfers, zoals goals, duels en recuperaties.</li><li><b>Vier vragen:</b> je cijfer, je highlight, je reset-moment en je focus.</li><li><b>Tot slot:</b> een vraag voor je trainer en eventueel een foto van de dag. Je vraag blijft op je startscherm staan tot je ze gesteld hebt.</li></ul><p>Een half ingevulde check-in blijft bewaard. Je kan later verderdoen.</p>" },
+      h: "<ul><li><b>Snelle check:</b> energie, slaap en pijn.</li><li><b>Bij een match:</b> je positie en je cijfers, zoals goals, duels en recuperaties.</li><li><b>Vier vragen:</b> je cijfer, je highlight, je reset-moment en je focus.</li><li><b>Tot slot:</b> een vraag voor je trainer en eventueel een foto van de dag. Je vraag blijft op je startscherm staan tot je ze gesteld hebt.</li></ul><p>Een half ingevulde check-in blijft bewaard. Je kan later verderdoen.</p><p><b>Typfout of iets vergeten?</b> Open je check-in onder <b>Deze week</b> of in <b>Verslag</b> en tik op <b>Aanpassen</b>. Een vraag voor je trainer pas je aan door erop te tikken.</p>" },
     { e: "Stap 3", t: "Typen of inspreken",
       h: "<p>Typ je antwoord gewoon in het tekstvak.</p><p><b>Liever inspreken?</b> Tik in het tekstvak en druk op het <b>microfoontje van je toetsenbord</b>. Je telefoon zet je stem om in tekst. Dat werkt op iPhone en Android.</p><p>Daarna kan je de tekst nog aanpassen.</p>" },
     { e: "Stap 4", t: "Je weekverslag",
       h: "<p>In <b>Verslag</b> kies je de week en vink je aan welke check-ins erin komen. Je <b>ploeg</b> (U-categorie) kies je op het startscherm, onder je naam. Die komt bovenaan je verslag.</p><p>Daarna <b>Download PDF</b> of <b>Print</b>: een nette A4 voor jou en je trainer. Onderaan staat een kader om <b>met de hand</b> in te vullen: neem het blad mee en noteer de feedback van je trainer voor je volgende training of match. Foto's komen niet op papier.</p><p>Op je startscherm zie je bij <b>Mijn evolutie</b> hoe je matchcijfers evolueren tegenover je eigen gemiddelde. Bij <b>Trainingen</b> zie je je eigen cijfer en je energie, en of slaap daarin meespeelt.</p>" },
     { e: "Voor ouders", t: "Zo volg je mee",
-      h: "<p>De app heeft <b>geen server en geen account</b>. Alles wat je kind invult, staat alleen op zijn eigen telefoon.</p><p>Open je de app op je eigen telefoon, dan is die leeg, ook met de code van je kind. Dat is geen fout: zo blijven de antwoorden privé.</p><p><b>Zo volg je mee:</b></p><ul><li><b>Het weekverslag:</b> je kind downloadt de PDF in Verslag en stuurt hem naar jou.</li><li><b>Na elke check-in:</b> je kind kan met één tik zijn antwoorden naar jou sturen via WhatsApp of mail. Je kind kiest zelf.</li><li><b>Op een rustdag:</b> je kind kan met één tik laten weten wat het doet: chillax, specifiek, fitness of lopen.</li><li><b>Op zaterdag:</b> vanaf 12u30 vraagt de app wat je kind zondag doet. Deelt het zijn keuze, dan weet je op zaterdag al of er een sessie geboekt moet worden.</li><li><b>Samen kijken</b> op de telefoon van je kind.</li></ul><p><b>Akkoord:</b> je kind krijgt zijn code via jou. Door de code te geven of zelf in te geven, ga je akkoord met de app en de privacytekst.</p>" },
+      h: "<p>De app heeft <b>geen server en geen account</b>. Alles wat je kind invult, staat alleen op zijn eigen telefoon.</p><p>Open je de app op je eigen telefoon, dan is die leeg, ook met de code van je kind. Dat is geen fout: zo blijven de antwoorden privé.</p><p><b>Zo volg je mee:</b></p><ul><li><b>Het weekverslag:</b> je kind downloadt de PDF in Verslag en stuurt hem naar jou.</li><li><b>Na elke check-in:</b> je kind kan met één tik zijn antwoorden naar jou sturen via WhatsApp of mail. Je kind kiest zelf.</li><li><b>Op een rustdag:</b> je kind kan met één tik laten weten wat het doet: chillax, specifiek, fitness, lopen of revalidatie.</li><li><b>Vrijdag en zaterdag:</b> de app vraagt of je kind geselecteerd is en wat het zondag doet. Deelt het dat, dan weet je vanaf vrijdag of er een sessie geboekt moet worden.</li><li><b>Samen kijken</b> op de telefoon van je kind.</li></ul><p><b>Akkoord:</b> je kind krijgt zijn code via jou. Door de code te geven of zelf in te geven, ga je akkoord met de app en de privacytekst.</p>" },
     { e: "Stap 5", t: "Veilig bewaren",
       h: "<p>Alles staat alleen op dit toestel. Niemand anders kan het zien.</p><p>Maak af en toe een <b>back-up</b> (Verslag, onderaan), zeker op iPhone. Wissel je van telefoon? Zet je back-up terug en geef je <b>persoonlijke code</b> opnieuw in.</p>" }
   ];
@@ -2785,8 +2887,8 @@ if (typeof module !== "undefined") module.exports = A4;
       '<h2>Jouw privacy</h2><p class="lsub">Debrief FC · GDPR</p>' +
       '<div class="lbox"><b>Kort gezegd:</b> alles wat je invult, blijft op jouw toestel. Sofia kan je gegevens niet zien, en de app stuurt je antwoorden nergens naartoe.</div>' +
       '<h3>Wie is verantwoordelijk?</h3><p>Sofia la Bianca.</p><div id="privMail"><button type="button" class="btn btn-ghost lmailbtn" id="privMailBtn">Toon e-mailadres</button></div>' +
-      "<h3>Wat bewaart de app?</h3><p>Je check-ins (antwoorden, cijfers, energie, slaap en pijnmeldingen), je weekplanning, je matchcijfers, je positie, je ploeg, je doel, je vragen voor de trainer en je foto's. Dat alles staat alleen op dit toestel, in het geheugen van je browser. Dat is nodig om de app te laten werken. Daarom vraagt de app geen toestemming voor cookies.</p><p><b>Hoe lang?</b> Je gegevens blijven op dit toestel tot jij ze wist met <b>Alles wissen</b>, of tot je de websitegegevens van je browser wist.</p>" +
-      "<p>Antwoorden over pijn en slaap zijn gezondheidsgegevens. Juist daarom blijven ze op je eigen toestel.</p>" +
+      "<h3>Wat bewaart de app?</h3><p>Je check-ins (antwoorden, cijfers, energie, slaap en pijnmeldingen), je weekplanning en je selectie voor matchen, je matchcijfers, je positie, je ploeg, je doel, je vragen voor de trainer en je foto's. Dat alles staat alleen op dit toestel, in het geheugen van je browser. Dat is nodig om de app te laten werken. Daarom vraagt de app geen toestemming voor cookies.</p><p><b>Hoe lang?</b> Je gegevens blijven op dit toestel tot jij ze wist met <b>Alles wissen</b>, of tot je de websitegegevens van je browser wist.</p>" +
+      "<p>Antwoorden over pijn, slaap en revalidatie zijn gezondheidsgegevens. Juist daarom blijven ze op je eigen toestel.</p>" +
       "<h3>Je persoonlijke code</h3><p>De code zelf wordt niet bewaard. De app onthoudt alleen een onleesbare afdruk ervan en de naam die erbij hoort, op jouw toestel. In de app op het internet staat geen naam.</p><p>Sofia bewaart enkel welke code bij welke voornaam en ploeg hoort, privé, en wist die gegevens als de code niet meer gebruikt wordt.</p><h3>Voor ouders</h3><p>Je code krijg je via je ouders (of voogd). Geven zij de code aan jou, of geven ze die zelf in, dan betekent dat: ze weten wat deze app doet en ze gaan akkoord met deze privacytekst. Gaan ze niet (meer) akkoord? Wis dan alles via <b>Verslag → Alles wissen</b> en laat het Sofia weten. Dan trekt zij de code in.</p>" +
       "<h3>Foto's</h3><p>Foto's die je toevoegt, blijven op dit toestel en komen niet in het A4-verslag. Staan er ploegmaats op? Deel die foto's dan niet verder zonder toestemming van hun ouders.</p>" +
       "<h3>Wat doet de app niet?</h3><p>Geen account, geen tracking, geen advertenties. Je antwoorden gaan niet naar Sofia en niet naar een server.</p>" +
@@ -2836,7 +2938,7 @@ if (typeof module !== "undefined") module.exports = A4;
     $("greet").textContent = nameNow() ? T("start.greetName", { n: nameNow() }) : T("start.greet");
     $("codeBtn").hidden = !!profile;
     $("teamBtn").textContent = teamLabel(); $("teamBtn").classList.toggle("empty", !store.team);
-    $("startLbl").textContent = store.draft ? T("start.resume") : T("start.start");
+    $("startLbl").textContent = store.draft ? T(store.draft.editId ? "edit.resume" : "start.resume") : T("start.start");
 
     var ws = sessionsIn(mon);
     $("days").innerHTML = dayCells(mon, ws, iso(now));
@@ -2859,7 +2961,8 @@ if (typeof module !== "undefined") module.exports = A4;
           (s.sleepWhy ? '<p><b>' + T("detail.sleep") + '</b>' + esc([sleepHours(s.sleepH), SLEEP_Q[s.sleepQ]].filter(Boolean).join(", ") + ": " + s.sleepWhy) + "</p>" : "") +
           QS.map(function (q, i) { return "<p><b>" + (i + 1) + ". " + esc(q.short) + "</b>" + esc(s.a[i] || "-") + "</p>"; }).join("") +
           (open ? '<div class="phdetail"><b>' + T("ph.label") + '</b><div id="phd-' + s.id + '"></div></div>' : "") +
-          '<button class="sharebtn" data-share="' + s.id + '">' + SHARE_SVG + T("share.btn") + "</button>" +
+          '<div class="detbtns"><button class="sharebtn" data-edit="' + s.id + '">' + EDIT_SVG + T("edit.btn") + "</button>" +
+          '<button class="sharebtn" data-share="' + s.id + '">' + SHARE_SVG + T("share.btn") + "</button></div>" +
           '<button class="del" data-del="' + s.id + '">' + (delArm === s.id ? T("detail.delSure") : T("detail.del")) + "</button></div>";
         return '<li><button class="sess-row" data-open="' + s.id + '" aria-expanded="' + open + '" aria-controls="d-' + s.id + '">' +
           '<span class="score">' + (s.score || "–") + '</span><span class="t">' +
@@ -2875,6 +2978,8 @@ if (typeof module !== "undefined") module.exports = A4;
   }
   $("sessList").addEventListener("click", function (e) {
     if (e.target.closest(".phdetail")) return;
+    var ed = e.target.closest("[data-edit]");
+    if (ed) { startEdit(ed.dataset.edit, "start"); return; }
     var sh = e.target.closest("[data-share]");
     if (sh) { var ss = store.sessions.filter(function (x) { return x.id === sh.dataset.share; })[0]; if (ss) shareSession(ss); return; }
     var o = e.target.closest("[data-open]"), d = e.target.closest("[data-del]");
@@ -2882,6 +2987,7 @@ if (typeof module !== "undefined") module.exports = A4;
     if (d) {
       var id = d.dataset.del;
       if (delArm !== id) { delArm = id; renderStart(); return; }
+      if (editing() && store.draft.editId === id) cancelEdit(true);   // wie zijn check-in wist, wil de aanpassing ook kwijt
       store.sessions.filter(function (s) { return s.id === id; }).forEach(function (s) { phDel(s.photos); });
       store.sessions = store.sessions.filter(function (s) { return s.id !== id; });
       delArm = null; openId = null; save(); renderStart(); toast(T("detail.deleted"));
@@ -2894,6 +3000,74 @@ if (typeof module !== "undefined") module.exports = A4;
     store.draft = { date: iso(today()), type: typeFor(iso(today()), (d === 6 || d === 0) ? "match" : "training"), energy: null, pain: null, painText: "", score: null, a: ["", "", "", ""], step: 0 };
     save();
   }
+  function sessFromDraft(d, id, created) {
+    return {
+      id: id, created: created, date: d.date, type: d.type, energy: d.energy,
+      pain: d.pain, painText: d.pain ? (d.painText || "").trim() : "", score: d.score, sleepH: d.sleepH || "", sleepQ: d.sleepQ || "",
+      sleepWhy: badSleep(d.sleepQ) ? (d.sleepWhy || "").trim() : "",
+      stats: statsForSave(d), photos: (d.photos || []).slice(), ask: (d.ask || "").trim(),
+      a: d.a.map(function (x) { return (x || "").trim(); })
+    };
+  }
+
+  /* ====== CHECK-IN ACHTERAF AANPASSEN ======
+     Een opgeslagen check-in opent opnieuw in de gewone stappen, met alles al ingevuld.
+     Bewaren overschrijft de oude versie (zelfde id, dus ook het verslag past zich aan).
+     Een half ingevulde nieuwe check-in gaat zolang opzij (draftHold) en komt daarna terug.
+     Foto's die de speler tijdens het aanpassen weghaalt, worden pas gewist als hij bewaart. */
+  function sessById(id) { return store.sessions.filter(function (s) { return s.id === id; })[0]; }
+  function editing() { return !!(store.draft && store.draft.editId); }
+  function startEdit(id, from) {
+    var s = sessById(id); if (!s) return;
+    if (editing() && store.draft.editId !== id) { toast(T("edit.busy")); go("check"); return; }
+    if (!editing()) {
+      if (store.draft) store.draftHold = store.draft;
+      var st = s.stats && POS[s.stats.pos] ? s.stats : null;
+      store.draft = {
+        editId: s.id, editFrom: from || "start", editMon: from === "export" ? iso(exportMon) : "",
+        date: s.date, type: s.type, energy: s.energy, pain: s.pain, painText: s.painText || "", score: s.score,
+        sleepH: s.sleepH || "", sleepQ: s.sleepQ || "", sleepWhy: s.sleepWhy || "",
+        pos: st ? st.pos : "", stats: st ? Object.assign({}, st.v, { min: st.min }) : {}, statsTouched: !!st,
+        photos: (s.photos || []).slice(), ask: s.ask || "",
+        a: [0, 1, 2, 3].map(function (i) { return (s.a && s.a[i]) || ""; }), step: 0
+      };
+      save();
+    }
+    go("check");
+  }
+  function endEdit() { var d = store.draft; store.draft = store.draftHold || null; delete store.draftHold; return d; }
+  function backFromEdit(d) {
+    if (d.editFrom === "export") { go("export"); if (d.editMon) { exportMon = parse(d.editMon); renderExport(); } }
+    else { openId = d.editId; delArm = null; go("start"); }
+  }
+  function cancelEdit(quiet) {
+    if (!editing()) return;
+    var d = store.draft, s = sessById(d.editId), orig = (s && s.photos) || [];
+    phDel((d.photos || []).filter(function (id) { return orig.indexOf(id) === -1; }));   // foto's die er tijdens het aanpassen bij kwamen
+    endEdit(); save();
+    if (quiet) return;
+    backFromEdit(d); toast(T("edit.cancelled"));
+  }
+  // De vraag voor de trainer staat ook in de lijst op het startscherm: mee aanpassen, toevoegen of weghalen.
+  function syncAsk(old, s) {
+    if (!store.asks) store.asks = [];
+    var q = old ? store.asks.filter(function (x) { return x.sid ? x.sid === old.id : (!!old.ask && x.date === old.date && x.text === old.ask); })[0] : null;
+    if (q) {
+      if (s.ask) { q.text = s.ask; q.date = s.date; q.sid = s.id; }
+      else if (!q.done) store.asks.splice(store.asks.indexOf(q), 1);
+    } else if (s.ask) store.asks.push({ id: "q" + Date.now(), sid: s.id, text: s.ask, date: s.date, done: false });
+  }
+  function saveEdit(d) {
+    var idx = -1; store.sessions.forEach(function (x, i) { if (x.id === d.editId) idx = i; });
+    var old = idx > -1 ? store.sessions[idx] : null;
+    var s = sessFromDraft(d, d.editId, old ? old.created : Date.now()); s.edited = Date.now();
+    if (old) { phDel((old.photos || []).filter(function (id) { return s.photos.indexOf(id) === -1; })); store.sessions[idx] = s; }
+    else store.sessions.push(s);
+    syncAsk(old, s);
+    endEdit(); save();
+    backFromEdit(d); toast(T("edit.saved"));
+  }
+  $("editCancel").addEventListener("click", function () { cancelEdit(false); });
   function setPressed(sel, val) {
     document.querySelectorAll(sel + " button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === String(val))); });
   }
@@ -2910,7 +3084,9 @@ if (typeof module !== "undefined") module.exports = A4;
     drawProgress(step, N);
     $("stepnum").textContent = (step + 1) + "/" + N;
     $("ckBack").setAttribute("aria-label", step === 0 ? T("ck.backStart") : T("ck.backStep"));
-    $("ckNext").textContent = step === N - 1 ? T("ck.save") : T("common.next");
+    $("ckNext").textContent = step === N - 1 ? T(d.editId ? "edit.save" : "ck.save") : T("common.next");
+    $("editBar").hidden = !d.editId;
+    if (d.editId) { var es = sessById(d.editId); $("editTxt").textContent = T("edit.bar", { d: fmt(parse(es ? es.date : d.date), { weekday: "long", day: "numeric", month: "long" }) }); }
 
     if (key === "stats") { renderStats(d); return; }
     if (key === "photos") { renderPhotoStep(d); return; }
@@ -2990,15 +3166,10 @@ if (typeof module !== "undefined") module.exports = A4;
     if (key === "quick" && (!d.energy || d.pain === null)) { toast(T("ck.needQuick")); return; }
     if (key === "q0" && !d.score) { toast(T("ck.needScore")); return; }
     if (step < keys.length - 1) { d.step = step + 1; save(); renderStep(); window.scrollTo(0, 0); return; }
-    var newS = {
-      id: "s" + Date.now(), created: Date.now(), date: d.date, type: d.type, energy: d.energy,
-      pain: d.pain, painText: d.pain ? d.painText.trim() : "", score: d.score, sleepH: d.sleepH || "", sleepQ: d.sleepQ || "",
-      sleepWhy: badSleep(d.sleepQ) ? (d.sleepWhy || "").trim() : "",
-      stats: statsForSave(d), photos: (d.photos || []).slice(), ask: (d.ask || "").trim(),
-      a: d.a.map(function (x) { return x.trim(); })
-    };
+    if (d.editId) { saveEdit(d); return; }
+    var newS = sessFromDraft(d, "s" + Date.now(), Date.now());
     store.sessions.push(newS);
-    if (newS.ask) { if (!store.asks) store.asks = []; store.asks.push({ id: "q" + Date.now(), text: newS.ask, date: newS.date, done: false }); }
+    if (newS.ask) { if (!store.asks) store.asks = []; store.asks.push({ id: "q" + Date.now(), sid: newS.id, text: newS.ask, date: newS.date, done: false }); }
     store.draft = null; save();
     go("start");
     openShare(newS);
@@ -3037,7 +3208,8 @@ if (typeof module !== "undefined") module.exports = A4;
   /* ====== DELEN MET OUDERS ======
      Geen server: het deelmenu van de telefoon opent (WhatsApp, Mail, Berichten...).
      De speler kiest zelf of en naar wie hij stuurt. Lukt dat niet, dan kopiëren we de tekst. */
-  var SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var EDIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+  var SHARE_SVG ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   /* WhatsApp-opmaak: *vet*, _cursief_, "> " = citaatblok, "- " = opsomming.
      WhatsApp toont dit netjes; in andere apps blijven de tekens gewoon leesbaar. */
   var QICON = ["💭", "🎬", "🔄", "🎯"];
@@ -3097,35 +3269,79 @@ if (typeof module !== "undefined") module.exports = A4;
     if (!restKindOf(k)) return;
     shareOut(restShareText(k), T("rest.subject", { d: fmt(parse(k), { day: "numeric", month: "long" }) }));
   }
+  // Weekendbericht voor de ouders: selectie voor de match en/of de keuze voor zondag (+ boekvraag bij specifiek).
+  function weekendShareText(matchK, sunK) {
+    var out = [waHead(), ""], v = matchK ? selOf(matchK) : "", r = sunK ? restKindOf(sunK) : "";
+    if (v) out.push("🏟️ " + T("sel.shareLine", { d: longDay(matchK).toLowerCase(), k: SEL_ICON[v] + " *" + selLabel(v, true) + "*" }));
+    if (r) out.push("🗓️ " + T("rest.shareLine", { d: longDay(sunK).toLowerCase(), k: REST_ICON[r] + " *" + T("rest." + r) + "*" }));
+    if (r === "specifiek") out.push("📅 " + T("rest.book"));
+    return out.join("\n");
+  }
+  // Delen vanuit de weekstrook: matchdag met selectie of rustdag met keuze.
+  function shareDay(k) {
+    if (selOf(k)) { shareOut(weekendShareText(k, null), T("sel.subject", { d: fmt(parse(k), { day: "numeric", month: "long" }) })); return; }
+    shareRest(k);
+  }
 
-  /* ====== ZATERDAG VANAF 12:30: matchquote + keuze voor zondag ======
+  /* ====== VRIJDAG EN ZATERDAG: matchquote + keuze voor zondag ======
      Een web-app kan geen melding sturen als ze dicht is: daar is een server voor nodig.
-     Daarom verschijnt dit venster wanneer de speler de app op zaterdag vanaf 12:30 opent
-     of terug naar voren haalt, één keer per zaterdag. Koos hij nog niets voor zondag,
-     dan blijft er tot middernacht een kaart op het startscherm staan.
-     De keuze komt in de planning (zondag = rust + chillax/specifiek/fitness/lopen), net als via de weekstrook.
+     Daarom verschijnt dit venster wanneer de speler de app opent of terug naar voren haalt,
+     van vrijdag (vanaf OPEN_FROM) tot zaterdag middernacht.
+     - Zondag nog niet geregeld (niets gekozen, geen training of match gepland)? Dan komt het
+       venster terug, maximaal één keer per dag, en staat er een kaart op het startscherm.
+     - Zondag geregeld, selectie ingevuld (als er een match gepland staat) en het venster dit weekend al gezien?
+       Dan komt het niet meer.
+     De keuze komt in de planning (zondag = rust + chillax/specifiek/fitness/lopen/revalidatie), net als via de weekstrook.
+     De selectie (geselecteerd / niet geselecteerd / revalidatie) hoort bij de eerste match van vandaag t/m zondag.
      Testen zonder te wachten: open de app met ?test=zaterdag achter het adres, of typ testZaterdag() in de console. */
-  var SAT_FROM = 12 * 60 + 30;   // 12:30
-  var satKey = null, satDay = null, satSel = "", satTest = false;
-  function satOpen(now) { return now.getDay() === 6 && now.getHours() * 60 + now.getMinutes() >= SAT_FROM; }
+  var OPEN_FROM = 12 * 60;   // minuten na middernacht op vrijdag: 12 * 60 = vanaf 12:00, 0 = de hele vrijdag
+  var satKey = null, satDay = null, satSel = "", satTest = false, satMatch = "", satSelV = "";
+  function weekendMatch(now) {
+    var sun = iso(nextSunday(now));
+    for (var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); iso(d) <= sun; d = addDays(d, 1)) if (planOf(iso(d)) === "match") return iso(d);
+    return "";
+  }
+  function satOpen(now) { var d = now.getDay(); return d === 6 || (d === 5 && now.getHours() * 60 + now.getMinutes() >= OPEN_FROM); }
   function nextSunday(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, ((7 - x.getDay()) % 7) || 7); }
   function sunBusy(k) { var p = planOf(k); return (p === "training" || p === "match") ? p : ""; }
+  function sunSettled(k) { return !!(sunBusy(k) || restKindOf(k)); }
   function renderSatCard(now) {
     var k = iso(nextSunday(now));
-    $("satCard").hidden = !(satOpen(now) && !sunBusy(k) && !restKindOf(k));
+    $("satCard").hidden = !(satOpen(now) && !sunSettled(k));
+  }
+  // Bovenaan het venster: "Matchdag", "Morgen match", "Match op zondag", of anders gewoon de dag.
+  function matchLabel(now) {
+    var tk = iso(now), sun = nextSunday(now), days = [addDays(sun, -1), sun];
+    if (planOf(tk) === "match") return T("sat.eyebrowMatch");
+    if (planOf(iso(addDays(now, 1))) === "match") return T("sat.eyebrowTomorrow");
+    for (var i = 0; i < days.length; i++) {
+      if (iso(days[i]) > tk && planOf(iso(days[i])) === "match") return T("sat.eyebrowOn", { d: fmt(days[i], { weekday: "long" }) });
+    }
+    return "";
   }
   function markSat() {
     document.querySelectorAll("#satOpts button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === satSel)); });
-    $("satShare").disabled = $("satSave").disabled = !satSel;
+    document.querySelectorAll("#satSelOpts button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === satSelV)); });
+    $("satShare").disabled = $("satSave").disabled = !(satSel || satSelV);
+    $("satSelTip").hidden = !satSelV;
+    if (satSelV) $("satSelTip").textContent = T("sel.tip." + satSelV);
+    // Niet geselecteerd of in revalidatie: geen matchquote, wel de quote van de week.
+    var wk = isoWeek(today());
+    $("satQuote").textContent = (satSelV === "niet" || satSelV === "reva") ? quoteOf(wk).t : SAT_QUOTES[wk % SAT_QUOTES.length];
   }
   function openSat(test) {
     var now = today(), sun = nextSunday(now), busy;
     satTest = !!test; satKey = iso(sun); satDay = iso(addDays(sun, -1)); busy = sunBusy(satKey);
-    $("satHero").classList.toggle("is-match", planOf(satDay) === "match" || busy === "match");
-    $("satEyebrow").textContent = busy === "match" ? T("sat.eyebrowSunMatch") : planOf(satDay) === "match" ? T("sat.eyebrowMatch") : T("sat.eyebrow");
-    $("satQuote").textContent = SAT_QUOTES[isoWeek(now) % SAT_QUOTES.length];
+    satMatch = weekendMatch(now); satSelV = satMatch ? selOf(satMatch) : "";
+    var ml = matchLabel(now);
+    $("satHero").classList.toggle("is-match", !!ml);
+    $("satEyebrow").textContent = ml || cap(fmt(now, { weekday: "long" }));
+    $("satSelBox").hidden = !satMatch;
+    if (satMatch) $("satSelQ").textContent = T("sel.q", { d: fmt(parse(satMatch), { weekday: "long" }) });
     $("satAsk").hidden = !!busy; $("satBusy").hidden = !busy;
-    $("satShare").hidden = $("satSave").hidden = $("satLater").hidden = !!busy; $("satGo").hidden = !busy;
+    $("satSep").hidden = !(satMatch && !busy);
+    var any = !!satMatch || !busy;   // is er iets te kiezen?
+    $("satShare").hidden = $("satSave").hidden = $("satLater").hidden = !any; $("satGo").hidden = any;
     if (busy) $("satBusy").textContent = T("sat.sunPlanned", { w: PLAN[busy].l.toLowerCase() });
     $("satTest").hidden = !satTest;
     if (satTest) $("satTest").textContent = T("sat.test", { d: fmt(sun, { day: "numeric", month: "long" }) });
@@ -3133,38 +3349,57 @@ if (typeof module !== "undefined") module.exports = A4;
     markSat();
     $("satOv").hidden = false;
     setTimeout(function () {
-      var f = busy ? $("satGo") : (document.querySelector('#satOpts button[aria-pressed="true"]') || document.querySelector("#satOpts button"));
+      var f = !any ? $("satGo") : satMatch && !satSelV ? document.querySelector("#satSelOpts button") :
+        (document.querySelector('#satOpts button[aria-pressed="true"]') || document.querySelector("#satOpts button") || $("satShare"));
       if (f) f.focus();
     }, 30);
   }
   function closeSat() {
     $("satOv").hidden = true;
-    // Eén keer per zaterdag. Een test op een andere dag telt niet mee, zodat zaterdag gewoon werkt.
-    if (!satTest || satDay === iso(today())) { store.satSeen = satDay; save(); }
+    // Gezien vandaag (dus pas morgen opnieuw) en gezien dit weekend. Een test op een andere dag telt niet mee.
+    if (!satTest || satOpen(today())) { store.satSeen = iso(today()); store.satSeenW = satDay; save(); }
     if (!$("v-start").hidden) renderStart();
   }
-  function saveSunday() {
-    if (!satKey || !satSel) return false;
-    planStore(); var wd = wdOf(satKey);
-    if ((store.template[wd] || "") === "rust") delete store.plan[satKey]; else store.plan[satKey] = "rust";
-    if (!store.restKind) store.restKind = {};
-    store.restKind[satKey] = satSel;
-    save(); return true;
+  function saveWeekend() {
+    var did = false;
+    if (satMatch && satSelV) { if (!store.sel) store.sel = {}; store.sel[satMatch] = satSelV; did = true; }
+    if (satKey && satSel && !sunBusy(satKey)) {
+      planStore(); var wd = wdOf(satKey);
+      if ((store.template[wd] || "") === "rust") delete store.plan[satKey]; else store.plan[satKey] = "rust";
+      if (!store.restKind) store.restKind = {};
+      store.restKind[satKey] = satSel; did = true;
+    }
+    if (did) save();
+    return did;
   }
   // Niet tussenkomen tijdens een check-in, tijdens het typen of als er al een ander venster openstaat.
   function satCheck() {
     var now = today();
     if (document.visibilityState === "hidden" || !satOpen(now) || store.satSeen === iso(now)) return;
+    var sun = nextSunday(now);
+    var mk = weekendMatch(now);
+    if (store.satSeenW === iso(addDays(sun, -1)) && sunSettled(iso(sun)) && (!mk || selOf(mk))) return;   // dit weekend gezien en alles geregeld
     if (document.body.classList.contains("locked") || document.body.classList.contains("typing")) return;
     if (!$("v-check").hidden || !$("legalPage").hidden || !$("phView").hidden || document.querySelector(".overlay:not([hidden])")) return;
     openSat(false);
   }
   $("satOpts").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { satSel = b.dataset.v; markSat(); } });
+  $("satSelOpts").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    satSelV = b.dataset.v;   // zondag kiest de speler altijd zelf, ook bij revalidatie
+    markSat();
+  });
   // Bewaren en meteen delen: share() moet in dezelfde tik gebeuren, dus alles synchroon.
-  $("satShare").addEventListener("click", function () { var k = satKey; if (!saveSunday()) return; closeSat(); shareRest(k); });
+  $("satShare").addEventListener("click", function () {
+    var mk = satMatch, sk = satKey; if (!saveWeekend()) return; closeSat();
+    shareOut(weekendShareText(mk, sk), T("wk.subject", { d: fmt(addDays(parse(sk), -1), { day: "numeric", month: "long" }) }));
+  });
   $("satSave").addEventListener("click", function () {
-    var k = satKey; if (!saveSunday()) return;
-    closeSat(); toast(T("sat.saved", { k: REST_ICON[restKindOf(k)] + " " + restLabel(k) }));
+    var mk = satMatch, sk = satKey; if (!saveWeekend()) return; closeSat();
+    var parts = [], v = mk ? selOf(mk) : "", r = restKindOf(sk);
+    if (v) parts.push(SEL_ICON[v] + " " + selLabel(v));
+    if (r) parts.push(fmt(parse(sk), { weekday: "long" }) + " " + REST_ICON[r] + " " + restLabel(sk));
+    toast(T("sat.saved2", { k: parts.join(" · ") }));
   });
   $("satLater").addEventListener("click", closeSat);
   $("satGo").addEventListener("click", closeSat);
@@ -3197,7 +3432,8 @@ if (typeof module !== "undefined") module.exports = A4;
       return '<li><label><input type="checkbox" data-id="' + esc(s.id) + '"' + (excluded[s.id] ? "" : " checked") + '>' +
         '<span class="t">' + cap(fmt(parse(s.date), { weekday: "long", day: "numeric", month: "short" })) +
         "<small>" + typeLabel(s.type) + " · " + T("start.energy", { e: s.energy }) + (s.sleepH ? " · " + T("start.sleep", { h: sleepHours(s.sleepH) }) : "") + (s.pain ? T("exp.painShort") : "") + "</small></span>" +
-        '<span class="sc">' + (s.score || "–") + "</span></label></li>";
+        '<span class="sc">' + (s.score || "–") + "</span></label>" +
+        '<button type="button" class="pickedit" data-edit="' + esc(s.id) + '" aria-label="' + esc(T("edit.aria", { d: fmt(parse(s.date), { weekday: "long", day: "numeric", month: "long" }) })) + '">' + EDIT_SVG + "</button></li>";
     }).join("");
   }
   function inclText() {
@@ -3207,6 +3443,7 @@ if (typeof module !== "undefined") module.exports = A4;
     if (!n) return T("exp.nothing");
     return T(all.length > 1 ? "exp.countN" : "exp.count1", { n: n, t: all.length });
   }
+  $("pickList").addEventListener("click", function (e) { var b = e.target.closest("[data-edit]"); if (b) startEdit(b.dataset.edit, "export"); });
   $("pickList").addEventListener("change", function (e) {
     var cb = e.target.closest("input[data-id]"); if (!cb) return;
     if (cb.checked) delete excluded[cb.dataset.id]; else excluded[cb.dataset.id] = true;
@@ -3309,7 +3546,7 @@ if (typeof module !== "undefined") module.exports = A4;
     $("dlStatus").textContent = T("bk.busy");
     photosForBackup().then(function (photos) {
       var data = JSON.stringify({ app: "reflectie", version: 2, exported: new Date().toISOString(), sessions: store.sessions, plan: store.plan || {}, template: store.template || {}, position: store.position || "", team: store.team || "",
-        restKind: store.restKind || {}, restKindT: store.restKindT || {},
+        restKind: store.restKind || {}, restKindT: store.restKindT || {}, sel: store.sel || {},
         asks: store.asks || [], goal: store.goal || null, goalHist: store.goalHist || [], goalCheck: store.goalCheck || {}, photos: photos });
       downloadFile(T("bk.file") + iso(today()) + ".json", data, "application/json");
       var doneMsg = T("bk.done", { f: photos.length ? plural(photos.length, "bk.with1", "bk.withN") : "" });
@@ -3337,7 +3574,7 @@ if (typeof module !== "undefined") module.exports = A4;
         if (p.team && !store.team) store.team = String(p.team).slice(0, 20);
         if (Array.isArray(p.asks)) { if (!store.asks) store.asks = []; var hq = {}; store.asks.forEach(function (q) { hq[q.id] = 1; }); p.asks.forEach(function (q) { if (q && q.id && q.text && !hq[q.id]) store.asks.push(q); }); }
         if (p.goal && p.goal.what && !store.goal) store.goal = p.goal;
-        ["restKind", "restKindT"].forEach(function (f) { if (p[f] && typeof p[f] === "object") { if (!store[f]) store[f] = {}; Object.keys(p[f]).forEach(function (k) { if (!hasOwn(store[f], k)) store[f][k] = p[f][k]; }); } });
+        ["restKind", "restKindT", "sel"].forEach(function (f) { if (p[f] && typeof p[f] === "object") { if (!store[f]) store[f] = {}; Object.keys(p[f]).forEach(function (k) { if (!hasOwn(store[f], k)) store[f][k] = p[f][k]; }); } });
         if (Array.isArray(p.goalHist)) { if (!store.goalHist) store.goalHist = []; var hg = {}; store.goalHist.forEach(function (g) { hg[g.id] = 1; }); p.goalHist.forEach(function (g) { if (g && g.id && !hg[g.id]) store.goalHist.push(g); }); }
         if (p.goalCheck && typeof p.goalCheck === "object") { if (!store.goalCheck) store.goalCheck = {}; Object.keys(p.goalCheck).forEach(function (k) { if (!hasOwn(store.goalCheck, k)) store.goalCheck[k] = p.goalCheck[k]; }); }
         save(); renderExport();
@@ -3399,7 +3636,7 @@ if (typeof module !== "undefined") module.exports = A4;
   /* ====== start ====== */
   renderStart();
   if (!updateGate()) maybeGuide();
-  // Zaterdag vanaf 12:30 (zie ZATERDAG). Testlink: ?test=zaterdag opent het venster meteen (na je code).
+  // Vrijdag en zaterdag (zie VRIJDAG EN ZATERDAG). Testlink: ?test=zaterdag opent het venster meteen (na je code).
   (function () {
     var q = null; try { q = new URLSearchParams(location.search); } catch (e) {}
     if (q && q.get("test") === "zaterdag") {
