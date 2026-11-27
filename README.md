@@ -49,7 +49,7 @@ De app is bedoeld voor jonge spelers en hun ouders, met een persoonlijke code. I
 
 ---
 
-**© 2026 Debrief FC · Sofia la Bianca · Alle rechten voorbehouden.** Het concept, de reflectievragen, de teksten en het ontwerp zijn persoonlijk werk. Kopiëren, aanpassen of hergebruiken, geheel of gedeeltelijk, is niet toegestaan zonder schriftelijke toestemming.
+**© 2026/2027 Debrief FC · Sofia la Bianca · Alle rechten voorbehouden.** Het concept, de reflectievragen, de teksten en het ontwerp zijn persoonlijk werk. Kopiëren, aanpassen of hergebruiken, geheel of gedeeltelijk, is niet toegestaan zonder schriftelijke toestemming.
 
 Deze app vervangt geen medisch advies.
 
